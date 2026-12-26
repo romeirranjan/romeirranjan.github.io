@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark" style="color-scheme: dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#07142B" />
     <meta name="description" content="Romeir Ranjan is a Penn State Computer Science and Mathematics undergraduate working in software engineering, applied AI, and multimodal retrieval systems." />
     <meta name="author" content="Romeir Ranjan" />
     <meta name="robots" content="index, follow" />
@@ -20,13 +20,14 @@
     <script>
       (() => {
         try {
-          const stored = localStorage.getItem('theme');
-          const dark = stored === 'dark';
-          document.documentElement.classList.toggle('dark', dark);
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          if (localStorage.getItem('portfolio-theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.dataset.theme = 'light';
+            document.documentElement.style.colorScheme = 'light';
+            document.querySelector('meta[name="theme-color"]').content = '#FFFFFF';
+          }
         } catch {
-          document.documentElement.dataset.theme = 'light';
+          // The default theme also works without browser storage.
         }
       })();
     </script>

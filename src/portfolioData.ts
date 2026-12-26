@@ -14,7 +14,7 @@ export const socialLinks = {
   email: 'mailto:romeirranjan@gmail.com',
 }
 
-export const resume = { available: false, href: '' }
+export const resume = { available: true, href: `${import.meta.env.BASE_URL}Romeir_Resume.pdf` }
 
 export const achievements = [
   { value: '92%', label: 'lower reranking latency', context: 'Best result across six RAG benchmark configurations' },

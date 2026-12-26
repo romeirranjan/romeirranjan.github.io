@@ -26,8 +26,7 @@ import './App.css'
 type Theme = 'light' | 'dark'
 
 function getInitialTheme(): Theme {
-  const saved = localStorage.getItem('theme')
-  return saved === 'dark' || saved === 'light' ? saved : 'light'
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 }
 
 function SectionIntro({ label, title, description }: { label: string; title: string; description?: string }) {
@@ -46,9 +45,14 @@ function App() {
 
   useEffect(() => {
     const root = document.documentElement
+    root.classList.toggle('dark', theme === 'dark')
     root.dataset.theme = theme
     root.style.colorScheme = theme
-    localStorage.setItem('theme', theme)
+    try {
+      localStorage.setItem('portfolio-theme', theme)
+    } catch {
+      // The toggle also works without browser storage.
+    }
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#07142B' : '#FFFFFF')
   }, [theme])
 
