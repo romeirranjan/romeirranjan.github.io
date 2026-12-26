@@ -137,19 +137,50 @@ function HomePage() {
           <div className="research__story">
             <p className="eyebrow">Research · Penn State College of Engineering</p>
             <SectionIntro title="Multimodal retrieval for educational AI" />
-            <p>Text-only search can miss evidence in equations, diagrams, tables, and relationships across course materials. Our team combines text, visual, and graph-based retrieval for educational RAG.</p>
-            <p><strong>My implementation:</strong> I built the ColQwen2.5 visual retrieval module within the pipeline that integrates BGE-M3 and LightRAG.</p>
-            <p><strong>Ongoing evaluation:</strong> I designed methods that assess whether retrieved evidence covers each concept, matches the question, and supports learning.</p>
+            <p>Text-only search can miss evidence in diagrams, equations, code, and structured lecture materials. Our team combines text and visual retrieval to find relevant course evidence for educational AI.</p>
+            <p><strong>My implementation:</strong> I built and integrated the ColQwen2.5 visual retrieval module, using multi-vector embeddings and late-interaction scoring to rank course pages.</p>
+            <p><strong>Preliminary team finding:</strong> Visual retrieval ranked relevant pages more effectively than the text-only baseline on structured course materials in our initial evaluation.</p>
+            <p><strong>Ongoing research:</strong> We’re studying how the relevance and coverage of retrieved evidence affect AI-assisted learning.</p>
           </div>
-          <div className="architecture" aria-label="Multimodal retrieval architecture">
-            <div className="architecture__source"><BookOpen size={22} /><strong>Course materials</strong><span>Text · diagrams · tables · relationships</span></div>
-            <div className="architecture__routes">
-              <div><Search size={19} /><strong>BGE-M3</strong><span>Text retrieval</span></div>
-              <div><Search size={19} /><strong>ColQwen2.5</strong><span>Visual retrieval · my implementation</span></div>
-              <div><Search size={19} /><strong>LightRAG</strong><span>Graph retrieval</span></div>
+          <figure className="architecture">
+            <figcaption>Multimodal retrieval architecture</figcaption>
+            <div className="architecture__stage">
+              <BookOpen size={20} aria-hidden="true" />
+              <strong>Educational course materials</strong>
             </div>
-            <div className="architecture__output"><Workflow size={22} /><strong>Hybrid evidence set</strong><span>Evaluation criteria: completeness, accuracy, relevance</span></div>
-          </div>
+            <div className="architecture__connector" aria-hidden="true" />
+            <div className="architecture__stage">
+              <strong>Document processing</strong>
+              <span>PDF text extraction, page rendering, and shared page IDs</span>
+            </div>
+            <div className="architecture__junction" aria-hidden="true" />
+            <ul className="architecture__routes" role="list" aria-label="Parallel retrieval branches">
+              <li>
+                <Search size={17} aria-hidden="true" />
+                <strong>BGE-M3</strong>
+                <span>Text retrieval</span>
+                <span>Dense and sparse representations</span>
+              </li>
+              <li className="architecture__route--visual">
+                <Search size={17} aria-hidden="true" />
+                <strong>ColQwen2.5</strong>
+                <span>Visual retrieval</span>
+                <span>Multi-vector embeddings and late interaction</span>
+                <span className="architecture__credit">My implementation</span>
+              </li>
+            </ul>
+            <div className="architecture__junction architecture__junction--merge" aria-hidden="true" />
+            <div className="architecture__stage">
+              <Workflow size={20} aria-hidden="true" />
+              <strong>Reciprocal Rank Fusion (RRF)</strong>
+              <span>Combines text and visual rankings</span>
+            </div>
+            <div className="architecture__connector" aria-hidden="true" />
+            <div className="architecture__stage">
+              <strong>Ranked course evidence</strong>
+              <span>Relevant pages with source provenance</span>
+            </div>
+          </figure>
         </div>
       </section>
 

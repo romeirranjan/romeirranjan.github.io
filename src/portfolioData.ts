@@ -31,7 +31,7 @@ export const technicalExperience = [
     location: 'University Park, PA',
     period: 'Sep 2026 — Present',
     contributions: [
-      'Implemented a ColQwen2.5 visual retrieval module for a multimodal RAG pipeline integrating BGE-M3 and LightRAG, enabling hybrid retrieval across university course materials.',
+      'Built and integrated a ColQwen2.5 visual retrieval module for university course materials. The team’s framework combines its visual rankings with BGE-M3 text rankings using Reciprocal Rank Fusion.',
       'Designed systematic evaluation methods for concept-level evidence completeness, retrieval accuracy, and educational relevance beyond conventional LLM-based evaluation.',
     ],
   },

@@ -155,17 +155,54 @@ img { max-width: 100%; }
 .research .eyebrow { color: #76b7ff; }
 .research .section-intro { margin-bottom: 1.7rem; }
 .research .section-intro h2 { color: #fff; }
-.research__story > p:not(.eyebrow) { color: #e1e9f7; font-size: 0.94rem; line-height: 1.7; }
+.research__story > p:not(.eyebrow) { margin-block: 0 0.8rem; color: #e1e9f7; font-size: 0.94rem; line-height: 1.7; }
+.research__story > p:last-child { margin-bottom: 0; }
 .research__story strong { color: #fff; }
-.architecture { padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid #35518a; background: #06276a; }
-.architecture__source, .architecture__output { padding: 1.15rem; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.15rem 0.75rem; border: 1px solid #47629a; background: #001b5e; }
-.architecture__source svg, .architecture__output svg { grid-row: span 2; color: #76b7ff; }
-.architecture strong { font-size: 0.86rem; }
-.architecture span { color: #cfdaed; font-size: 0.77rem; }
-.architecture__routes { margin-block: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
-.architecture__routes > div { min-height: 118px; padding: 1rem; display: grid; align-content: start; gap: 0.45rem; border-top: 2px solid #76b7ff; background: #0d347d; }
-.architecture__routes svg { color: #76b7ff; }
-.architecture__routes strong { margin-top: 0.3rem; }
+.architecture {
+  --route-gap: 0.6rem;
+  --connector-color: #90afe0;
+  margin: 0;
+  min-width: 0;
+  padding: clamp(0.8rem, 2vw, 1.4rem);
+  border: 1px solid #35518a;
+  background: #06276a;
+}
+.architecture figcaption { margin-bottom: 0.8rem; color: #e1e9f7; font-size: 0.8rem; font-weight: 700; }
+.architecture__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0.18rem 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #47629a;
+  background: #001b5e;
+}
+.architecture__stage:has(svg) { grid-template-columns: auto minmax(0, 1fr); }
+.architecture__stage svg { grid-row: 1 / span 2; }
+.architecture svg { color: #76b7ff; }
+.architecture strong { color: #fff; font-size: 0.875rem; font-weight: 800; }
+.architecture span { color: #cfdaed; font-size: 0.8rem; line-height: 1.45; }
+.architecture__connector { width: 1px; height: 0.75rem; margin-inline: auto; background: var(--connector-color); }
+.architecture__junction { position: relative; height: 1.35rem; }
+.architecture__junction::before, .architecture__junction::after { content: ''; position: absolute; }
+.architecture__junction::before {
+  inset: 50% calc((100% - var(--route-gap)) / 4) 0;
+  border: 1px solid var(--connector-color);
+  border-bottom: 0;
+}
+.architecture__junction::after { inset: 0 auto 50% 50%; width: 1px; background: var(--connector-color); }
+.architecture__junction--merge { transform: scaleY(-1); }
+.architecture__routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--route-gap); }
+.architecture__routes li {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.65rem clamp(0.5rem, 1.3vw, 0.85rem);
+  border: 1px solid #5675aa;
+  background: #0d347d;
+}
+.architecture__routes .architecture__route--visual { border-color: #9dcbff; background: #164386; }
+.architecture .architecture__credit { margin-top: 0.15rem; color: #d6ebff; font-weight: 800; }
 
 .education-layout { display: grid; grid-template-columns: 1fr 0.85fr; gap: clamp(3rem, 8vw, 7rem); }
 .education-degree { padding-top: 1.3rem; display: grid; grid-template-columns: auto 1fr; gap: 1rem; border-top: 2px solid var(--navy); }
@@ -233,8 +270,6 @@ img { max-width: 100%; }
   .achievement-strip > div { padding-block: 1rem; }
   .achievement-strip strong { font-size: clamp(1.4rem, 6.4vw, 1.8rem); }
   .leadership-grid { grid-template-columns: 1fr; }
-  .architecture__routes { grid-template-columns: 1fr; }
-  .architecture__routes > div { min-height: auto; }
   .coursework ul { columns: 1; }
   .contact__actions .button { width: 100%; }
   .contact footer { flex-direction: column; gap: 0.6rem; }
