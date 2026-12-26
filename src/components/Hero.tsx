@@ -25,7 +25,7 @@ export function Hero() {
             <button className="button button--primary button--unavailable" type="button" disabled title="Resume PDF not yet available"><Download size={17} /> Resume PDF needed</button>
           )}
           <a className="button button--secondary" href="#projects">Explore Projects <ArrowRight size={17} /></a>
-          <a className="button button--text" href={socialLinks.email}><Mail size={17} /> Contact Me</a>
+          <a className="button button--text" href="#contact"><Mail size={17} /> Contact Me</a>
         </div>
         <div className="hero__socials" aria-label="Professional profiles">
           <a href={socialLinks.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>
