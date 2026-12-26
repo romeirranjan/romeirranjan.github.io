@@ -19,8 +19,8 @@ export const gpa = '3.72/4.00'
 
 export const achievements = [
   { value: 'Up to 92%', label: 'lower RAG reranking latency', context: 'Solytics Partners · six benchmark configurations' },
-  { value: '20+', label: 'REST API operations built', context: 'AI-Powered Document Editor' },
-  { value: '64', label: 'concurrent users supported', context: 'MyCord multithreaded TCP chat server' },
+  { value: 'Visual', label: 'Course-page retrieval', context: 'Penn State research · ColQwen2.5' },
+  { value: 'RRF', label: 'Text and visual ranking fusion', context: 'Penn State research · Reciprocal Rank Fusion' },
   { value: gpa, label: 'Penn State GPA', context: 'Computer Science and Mathematics' },
 ]
 
