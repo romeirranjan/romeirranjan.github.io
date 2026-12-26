@@ -18,9 +18,9 @@ export const resumeUrl = `${import.meta.env.BASE_URL}Romeir_Resume.pdf`
 export const gpa = '3.72/4.00'
 
 export const achievements = [
-  { value: 'Up to 92%', label: 'lower RAG reranking latency', context: 'Solytics Partners · six benchmark configurations' },
-  { value: 'Visual', label: 'Course-page retrieval', context: 'Penn State research · ColQwen2.5' },
-  { value: 'RRF', label: 'Text and visual ranking fusion', context: 'Penn State research · Reciprocal Rank Fusion' },
+  { value: 'Up to 92%', label: 'Lower RAG reranking latency', context: 'Solytics Partners · AI Engineering' },
+  { value: '90%+', label: 'Top-five visual retrieval success', context: 'Penn State · Preliminary research' },
+  { value: '~2×', label: 'Retrieval ranking performance', context: 'Compared with the text-only baseline' },
   { value: gpa, label: 'Penn State GPA', context: 'Computer Science and Mathematics' },
 ]
 

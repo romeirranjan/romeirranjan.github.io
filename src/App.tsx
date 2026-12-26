@@ -139,7 +139,7 @@ function HomePage() {
             <SectionIntro title="Multimodal retrieval for educational AI" />
             <p>Text-only search can miss evidence in diagrams, equations, code, and structured lecture materials. Our team combines text and visual retrieval to find relevant course evidence for educational AI.</p>
             <p><strong>My implementation:</strong> I built and integrated the ColQwen2.5 visual retrieval module, using multi-vector embeddings and late-interaction scoring to rank course pages.</p>
-            <p><strong>Preliminary team finding:</strong> Visual retrieval ranked relevant pages more effectively than the text-only baseline on structured course materials in our initial evaluation.</p>
+            <p><strong>Preliminary team findings:</strong> In the Penn State team’s initial evaluation of structured course materials, visual retrieval found at least one directly relevant page among the top five results in 90%+ of evaluated queries and achieved about 2× the ranking performance of the text-only baseline. These figures measure retrieval performance.</p>
             <p><strong>Ongoing research:</strong> We’re studying how the relevance and coverage of retrieved evidence affect AI-assisted learning.</p>
           </div>
           <figure className="architecture">
