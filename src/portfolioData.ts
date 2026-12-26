@@ -14,13 +14,14 @@ export const socialLinks = {
   email: 'mailto:romeirranjan@gmail.com',
 }
 
-export const resume = { available: true, href: `${import.meta.env.BASE_URL}Romeir_Resume.pdf` }
+export const resumeUrl = `${import.meta.env.BASE_URL}Romeir_Resume.pdf`
+export const gpa = '3.72/4.00'
 
 export const achievements = [
-  { value: '92%', label: 'lower reranking latency', context: 'Best result across six RAG benchmark configurations' },
-  { value: '20+', label: 'REST API operations', context: 'Document, agent, suggestion, chat, and import workflows' },
-  { value: '64', label: 'concurrent users', context: 'Supported by the multithreaded MyCord chat server' },
-  { value: '3.72', label: 'GPA / 4.00', context: 'Computer Science and Mathematics at Penn State' },
+  { value: 'Up to 92%', label: 'lower RAG reranking latency', context: 'Solytics Partners · six benchmark configurations' },
+  { value: '20+', label: 'REST API operations built', context: 'AI-Powered Document Editor' },
+  { value: '64', label: 'concurrent users supported', context: 'MyCord multithreaded TCP chat server' },
+  { value: gpa, label: 'Penn State GPA', context: 'Computer Science and Mathematics' },
 ]
 
 export const technicalExperience = [
@@ -29,7 +30,6 @@ export const technicalExperience = [
     organization: 'Penn State College of Engineering',
     location: 'University Park, PA',
     period: 'Sep 2026 — Present',
-    summary: 'Building and evaluating multimodal retrieval for educational AI systems.',
     contributions: [
       'Implemented a ColQwen2.5 visual retrieval module for a multimodal RAG pipeline integrating BGE-M3 and LightRAG, enabling hybrid retrieval across university course materials.',
       'Designed systematic evaluation methods for concept-level evidence completeness, retrieval accuracy, and educational relevance beyond conventional LLM-based evaluation.',
@@ -40,7 +40,6 @@ export const technicalExperience = [
     organization: 'Solytics Partners LLC',
     location: 'Edison, NJ',
     period: 'Jun 2026 — Aug 2026',
-    summary: 'Developed retrieval and agentic systems for document intelligence workflows.',
     contributions: [
       'Reduced RAG reranking latency by up to 92% by benchmarking two embedding models, two rerankers, and three chunking strategies across six configurations.',
       'Enabled document Q&A, generation, and editing through an agentic platform with 14 AI tools and 20+ REST APIs, integrating LLMs with human-in-the-loop review.',
@@ -54,13 +53,13 @@ export const leadershipExperience = [
     role: 'Resident Assistant',
     organization: 'Penn State Residence Life',
     period: 'Aug 2026 — Present',
-    detail: 'Coordinate operations and crisis response across a 600-resident, two-building community within a 12-member team; completed 13 on-call shifts and mentor 50 residents.',
+    detail: 'Coordinate operations and crisis response for 600 residents across two buildings as part of a 12-member team. Completed 13 on-call shifts and lead individual mentorship and community engagement for 50 residents.',
   },
   {
     role: 'Mathematics Tutor',
     organization: 'Penn State Learning',
     period: 'Aug 2025 — Present',
-    detail: 'Tutor approximately 50 undergraduates weekly in Calculus I/II and core mathematics; developed 200+ practice problems for assignments and exams.',
+    detail: 'Tutor approximately 50 undergraduates each week in Calculus I/II and core mathematics. Developed 200+ practice problems for assignments and exams.',
   },
   {
     role: 'LEAP Mentor',
@@ -81,35 +80,57 @@ export const leadershipExperience = [
     detail: 'Mentored 40+ MATH 140 students weekly and used performance tracking to identify learning gaps.',
   },
   {
+    role: 'Mathematics Exam Review Leader',
+    organization: 'Penn State',
+    period: 'Aug 2026 — Present',
+    detail: 'Lead review sessions covering core concepts, structured problem solving, and exam preparation.',
+  },
+  {
     role: 'Academic Proctor',
     organization: 'Penn State Mathematics & IST',
-    period: 'Mar 2025 — Present',
-    detail: 'Support faculty with secure exam preparation and administration across mathematics and IST courses.',
+    period: 'Mathematics · Mar 2025 — Present | IST · Aug 2025 — Present',
+    detail: 'Prepare and administer undergraduate mathematics and IST exams alongside faculty.',
   },
 ]
 
 export const projects = [
   {
+    slug: 'ai-document-editor',
     title: 'AI-Powered Document Editor',
     category: 'Applied AI · Full-stack engineering',
-    overview: 'A full-stack document workspace that brings AI assistance into an editable, human-reviewed workflow.',
-    problem: 'Document tools often separate generation from the editing, review, and persistence workflows people actually need.',
-    contribution: 'Designed 14 MCP-style AI tools and built the application and API layer for rewriting, summarization, generation, document Q&A, suggestions, chat history, chart analysis, and file import/export.',
-    capabilities: ['14 AI tools', '20+ REST operations', 'DOCX/TXT import & export', 'Human-in-the-loop review'],
+    overview: 'A full-stack editor for rewriting, summarizing, generating, and asking questions about documents. Users review AI suggestions before accepting or rejecting changes.',
+    capabilities: ['14 MCP-style tools', '20+ REST API operations', 'DOCX and TXT import and export'],
     stack: ['Python', 'Streamlit', 'Django', 'MCP', 'SQLite', 'LangChain', 'LLM APIs'],
     link: null,
+    sections: [
+      { title: 'Problem', body: 'An AI response is only one part of an editing task. The workspace keeps the source document, AI suggestions, review decisions, and chat history together.' },
+      { title: 'Architecture', body: 'The Streamlit interface presents documents and review actions. A Django REST API handles document and section operations, with SQLite backing persistent data. LangChain and LLM APIs support the editor’s AI workflows.' },
+      { title: 'Editing and review', body: 'Users import or create a document, then request rewriting, summarization, new content, or document Q&A. The editor saves proposed edits as suggestions for accept-or-reject review and supports exporting documents as DOCX or TXT.' },
+      { title: 'My implementation', body: 'Designed 14 MCP-style tools and developed 20+ REST API operations for document and section CRUD, AI agents, persistent suggestions, chat history, chart analysis, and file import and export.' },
+    ],
   },
   {
+    slug: 'mycord',
     title: 'MyCord Terminal Chat System',
     category: 'Systems programming · Networking',
-    overview: 'A dependency-free terminal chat application built around a custom TCP client-server protocol.',
-    problem: 'Reliable real-time group messaging requires careful concurrency, state synchronization, protocol design, and responsive I/O.',
-    contribution: 'Built the multithreaded server, mutex-protected shared state, eight message types, interactive terminal client, and asynchronous background reception.',
+    overview: 'A multithreaded TCP chat server with a custom protocol and a dependency-free terminal client that receives messages in the background.',
     capabilities: ['64 concurrent users', '8 message types', '1,000-message history', '1,024-character messages', '5 slash commands'],
     stack: ['C', 'TCP/IP', 'POSIX sockets', 'pthreads', 'Docker'],
     link: 'https://github.com/romeirranjan/MyCord-TUI-Command-Line-Agent',
+    sections: [
+      { title: 'Client-server architecture', body: 'The C client connects over a POSIX TCP socket. The server handles concurrent connections with pthreads, and client and server share protocol definitions covering eight message types.' },
+      { title: 'Concurrency and state', body: 'Mutexes protect shared server state as client threads process requests. The system supports up to 64 concurrent connections, a capacity limit for the server.' },
+      { title: 'Terminal interface', body: 'The interface supports keyboard scrolling, five slash commands, and a history of up to 1,000 messages. Incoming messages are handled in the background so users can keep typing. The message length limit is 1,024 characters.' },
+      { title: 'Build and deployment', body: 'The repository includes a Makefile and Dockerfile. The terminal client uses the system’s C and POSIX interfaces without a third-party TUI library.' },
+    ],
   },
 ]
+
+export type Project = (typeof projects)[number]
+
+export function projectUrl(slug: string) {
+  return `${import.meta.env.BASE_URL}projects/${slug}/`
+}
 
 export const skillGroups = [
   { label: 'Programming', values: ['Python', 'C', 'C++', 'Java', 'JavaScript', 'SQL', 'HTML/CSS'] },
