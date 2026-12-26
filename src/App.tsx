@@ -182,6 +182,16 @@ function HomePage() {
             </div>
           </figure>
         </div>
+
+        <article className="section-shell research__study" aria-labelledby="classroom-readiness-title">
+          <p className="eyebrow">Research Study Contributor · Penn State University · <time dateTime="2026-09">September 2026</time></p>
+          <h3 id="classroom-readiness-title">Classroom Readiness of AI-Generated Computing Videos: A Matched Evaluation</h3>
+          <p>I participated in a study led by Dr. Suman Saha that compared AI-generated and human-created instructional videos using quantitative ratings and qualitative feedback.</p>
+          <p>The study was accepted for poster presentation at ACM SIGCSE TS 2027 in Sacramento, California.</p>
+          <a className="research__study-link" href="https://2027.sigcse-ts.acm.org/profile/sumansaha">
+            Conference listing <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </article>
       </section>
 
       <section id="education" tabIndex={-1} className="section section-shell">

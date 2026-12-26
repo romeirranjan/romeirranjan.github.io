@@ -158,6 +158,32 @@ img { max-width: 100%; }
 .research__story > p:not(.eyebrow) { margin-block: 0 0.8rem; color: #e1e9f7; font-size: 0.94rem; line-height: 1.7; }
 .research__story > p:last-child { margin-bottom: 0; }
 .research__story strong { color: #fff; }
+.research__study {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid #47629a;
+}
+.research__study h3 {
+  max-width: 48rem;
+  margin: 0 0 0.65rem;
+  color: #fff;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.research__study p:not(.eyebrow) { max-width: 48rem; margin: 0 0 0.45rem; color: #e1e9f7; font-size: 0.94rem; }
+.research__study-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  color: #a9d1ff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.research__study-link:hover { color: #fff; }
 .architecture {
   --route-gap: 0.6rem;
   --connector-color: #90afe0;
