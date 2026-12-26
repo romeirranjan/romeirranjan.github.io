@@ -1,193 +1,202 @@
 import { useEffect, useState } from 'react'
-import ArrowDown from 'lucide-react/dist/esm/icons/arrow-down.mjs'
 import ArrowUpRight from 'lucide-react/dist/esm/icons/arrow-up-right.mjs'
-import BrainCircuit from 'lucide-react/dist/esm/icons/brain-circuit.mjs'
-import BriefcaseBusiness from 'lucide-react/dist/esm/icons/briefcase-business.mjs'
+import BookOpen from 'lucide-react/dist/esm/icons/book-open.mjs'
+import CheckCircle2 from 'lucide-react/dist/esm/icons/check-circle-2.mjs'
 import Code2 from 'lucide-react/dist/esm/icons/code-2.mjs'
-import Database from 'lucide-react/dist/esm/icons/database.mjs'
-import Download from 'lucide-react/dist/esm/icons/download.mjs'
-import Contact from 'lucide-react/dist/esm/icons/contact.mjs'
-import GitFork from 'lucide-react/dist/esm/icons/git-fork.mjs'
+import Github from 'lucide-react/dist/esm/icons/git-fork.mjs'
 import GraduationCap from 'lucide-react/dist/esm/icons/graduation-cap.mjs'
+import Linkedin from 'lucide-react/dist/esm/icons/contact.mjs'
 import Mail from 'lucide-react/dist/esm/icons/mail.mjs'
-import Network from 'lucide-react/dist/esm/icons/network.mjs'
-import Sigma from 'lucide-react/dist/esm/icons/sigma.mjs'
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
+import Search from 'lucide-react/dist/esm/icons/search.mjs'
+import Workflow from 'lucide-react/dist/esm/icons/workflow.mjs'
+import { motion, useReducedMotion } from 'motion/react'
 import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
-import { SectionHeading } from './components/SectionHeading'
-import { experience, projects, researchTopics, skillGroups, socialLinks } from './portfolioData'
+import {
+  achievements,
+  coursework,
+  leadershipExperience,
+  projects,
+  skillGroups,
+  socialLinks,
+  technicalExperience,
+} from './portfolioData'
 import './App.css'
 
 type Theme = 'light' | 'dark'
 
 function getInitialTheme(): Theme {
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+  const saved = localStorage.getItem('theme')
+  return saved === 'dark' || saved === 'light' ? saved : 'light'
+}
+
+function SectionIntro({ label, title, description }: { label: string; title: string; description?: string }) {
+  return (
+    <div className="section-intro">
+      <p className="eyebrow">{label}</p>
+      <h2>{title}</h2>
+      {description && <p className="section-intro__description">{description}</p>}
+    </div>
+  )
 }
 
 function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
   const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 130, damping: 28, restDelta: 0.001 })
 
   useEffect(() => {
     const root = document.documentElement
-    root.classList.toggle('dark', theme === 'dark')
     root.dataset.theme = theme
     root.style.colorScheme = theme
-    const themeColor = document.querySelector('meta[name="theme-color"]')
-    themeColor?.setAttribute('content', theme === 'dark' ? '#081426' : '#F5F8FC')
-    requestAnimationFrame(() => root.classList.add('theme-ready'))
+    localStorage.setItem('theme', theme)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#07142B' : '#FFFFFF')
   }, [theme])
 
-  const toggleTheme = () => {
-    setTheme((current) => {
-      const next = current === 'light' ? 'dark' : 'light'
-      localStorage.setItem('theme', next)
-      return next
-    })
-  }
-
   const reveal = {
-    initial: reduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 },
+    initial: reduceMotion ? false : { opacity: 0, y: 18 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-80px' },
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+    viewport: { once: true, margin: '-60px' },
+    transition: { duration: 0.45 },
   }
 
   return (
     <div className="site-shell">
-      <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />
-      <Navbar theme={theme} onToggleTheme={toggleTheme} />
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Navbar theme={theme} onToggleTheme={() => setTheme((current) => current === 'light' ? 'dark' : 'light')} />
 
-      <main id="top">
+      <main id="main-content">
         <Hero />
 
-        <motion.section id="about" className="section-shell content-section" {...reveal}>
-          <SectionHeading
-            index="01"
-            eyebrow="About"
-            title="Computer science and mathematics, applied to intelligent systems."
-            description="I care about the full path from a difficult question to a useful system: understanding the data, choosing the right method, and engineering an experience people can rely on."
-          />
-          <div className="about-grid">
-            <div className="about-statement">
-              <p>I&apos;m a junior at <strong>Pennsylvania State University</strong> pursuing Computer Science and Mathematics. My interests sit where applied AI, machine learning, data science, and software engineering meet.</p>
-              <p>Research gives me room to investigate retrieval and multimodal information. Engineering gives me the tools to turn those ideas into usable products.</p>
+        <section className="achievement-strip section-shell" aria-label="Selected achievements">
+          {achievements.map((item) => (
+            <div key={item.label}>
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+              <p>{item.context}</p>
             </div>
-            <div className="profile-facts" aria-label="Education summary">
-              <div><span>Degree</span><strong>B.S. Computer Science &amp; Mathematics</strong></div>
-              <div><span>Class</span><strong>2028</strong></div>
-              <div><span>GPA</span><strong>3.72 / 4.00</strong></div>
-              <div><span>Focus</span><strong>AI/ML · Data Science · Software</strong></div>
+          ))}
+        </section>
+
+        <motion.section id="about" className="section section-shell" {...reveal}>
+          <SectionIntro label="About" title="Engineering grounded in mathematics and evidence." />
+          <div className="about-layout">
+            <div className="about-copy">
+              <p>I work across applied AI, retrieval systems, and software engineering. I am particularly interested in systems where model quality depends on disciplined data work, meaningful evaluation, and reliable product design.</p>
+              <p>At Penn State, I pair a Computer Science education with Mathematics to connect the theory behind intelligent systems to the engineering decisions that make them useful.</p>
             </div>
-          </div>
-        </motion.section>
-
-        <motion.section id="experience" className="section-shell content-section" {...reveal}>
-          <SectionHeading index="02" eyebrow="Experience" title="Learning across research, industry, teaching, and mentorship." />
-          <div className="timeline">
-            {experience.map((item, index) => (
-              <article className="timeline-item" key={`${item.role}-${item.organization}`}>
-                <div className="timeline-item__index">{String(index + 1).padStart(2, '0')}</div>
-                <div className="timeline-item__marker"><span /></div>
-                <div className="timeline-item__content">
-                  <div className="timeline-item__heading">
-                    <div><p>{item.organization}</p><h3>{item.role}</h3></div>
-                    <div className="timeline-item__meta"><span>{item.period}</span><span>{item.type}</span></div>
-                  </div>
-                  <p>{item.description}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </motion.section>
-
-        <motion.section id="research" className="section-shell content-section research-section" {...reveal}>
-          <SectionHeading
-            index="03"
-            eyebrow="Research"
-            title="Making complex course knowledge easier to retrieve and use."
-            description="My current research direction explores how multimodal retrieval systems can connect text, visual information, and structured course knowledge."
-          />
-          <div className="research-grid">
-            <div className="research-story">
-              <div className="research-story__icon"><BrainCircuit size={28} /></div>
-              <p className="research-story__label">Current research focus</p>
-              <h3>Multimodal retrieval-augmented generation</h3>
-              <p>Exploring multimodal RAG using BGE-M3, ColQwen, and LightRAG, alongside retrieval fusion and a Course Knowledge API for information-rich AI experiences.</p>
-              <div className="research-topics">
-                {researchTopics.map((topic) => <span key={topic}>{topic}</span>)}
-              </div>
-            </div>
-            <div className="pipeline-card" aria-label="Research pipeline diagram">
-              <div className="pipeline-card__top"><span>Retrieval pipeline</span><span>03 stages</span></div>
-              <div className="pipeline">
-                <div><Database size={22} /><span>01</span><strong>Course data</strong><p>Text, visual, and structured knowledge</p></div>
-                <i aria-hidden="true" />
-                <div><Network size={22} /><span>02</span><strong>Retrieval</strong><p>Embedding, fusion, and ranking</p></div>
-                <i aria-hidden="true" />
-                <div><BrainCircuit size={22} /><span>03</span><strong>Generation</strong><p>Context-aware AI responses</p></div>
-              </div>
-            </div>
-          </div>
-        </motion.section>
-
-        <motion.section id="projects" className="section-shell content-section" {...reveal}>
-          <SectionHeading index="04" eyebrow="Selected projects" title="Building from research ideas to working interfaces." description="Three projects that reflect how I think about intelligent applications, system design, and useful software." />
-          <div className="project-grid">
-            {projects.map((project, index) => (
-              <article className={`project-card project-card--${index + 1}`} key={project.title}>
-                <div className="project-card__top"><span>{project.number}</span><p>{project.eyebrow}</p></div>
-                <div className="project-card__icon">{index === 0 ? <BrainCircuit size={24} /> : index === 1 ? <Code2 size={24} /> : <Database size={24} />}</div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <ul aria-label={`${project.title} technologies`}>{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-                {project.link && <a href={project.link} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15} /></a>}
-              </article>
-            ))}
-          </div>
-        </motion.section>
-
-        <motion.section id="skills" className="section-shell content-section" {...reveal}>
-          <SectionHeading index="05" eyebrow="Skills" title="A toolkit for data, models, and production software." />
-          <div className="skills-grid">
-            {skillGroups.map((group, index) => (
-              <article className="skill-card" key={group.label}>
-                <div className="skill-card__heading">
-                  <span>{index === 0 ? <Code2 size={20} /> : index === 1 ? <BrainCircuit size={20} /> : index === 2 ? <Database size={20} /> : index === 5 ? <Sigma size={20} /> : <BriefcaseBusiness size={20} />}</span>
+            <div className="skills" aria-label="Technical skills">
+              {skillGroups.map((group) => (
+                <div className="skill-group" key={group.label}>
                   <h3>{group.label}</h3>
+                  <p>{group.values.join(' · ')}</p>
                 </div>
-                <div className="skill-card__items">{group.values.map((skill) => <span key={skill}>{skill}</span>)}</div>
+              ))}
+            </div>
+          </div>
+        </motion.section>
+
+        <motion.section id="experience" className="section section--tinted" {...reveal}>
+          <div className="section-shell">
+            <SectionIntro label="Professional experience" title="Technical work with measurable outcomes." description="Research and industry experience are presented first, with scope, contribution, and results kept explicit." />
+            <div className="experience-list">
+              {technicalExperience.map((item, index) => (
+                <article className="experience-item" key={item.role}>
+                  <div className="experience-item__number">0{index + 1}</div>
+                  <div className="experience-item__main">
+                    <p className="experience-item__organization">{item.organization}</p>
+                    <h3>{item.role}</h3>
+                    <p className="experience-item__summary">{item.summary}</p>
+                    <ul>
+                      {item.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+                    </ul>
+                  </div>
+                  <div className="experience-item__meta"><span>{item.period}</span><span>{item.location}</span></div>
+                </article>
+              ))}
+            </div>
+
+            <div className="leadership-block">
+              <SectionIntro label="Leadership & campus experience" title="Service, teaching, and student leadership." />
+              <div className="leadership-grid">
+                {leadershipExperience.map((item) => (
+                  <article key={`${item.role}-${item.organization}`}>
+                    <p>{item.period}</p>
+                    <h3>{item.role}</h3>
+                    <span>{item.organization}</span>
+                    <p>{item.detail}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.section>
+
+        <motion.section id="projects" className="section section-shell" {...reveal}>
+          <SectionIntro label="Featured projects" title="Case studies in applied AI and systems engineering." description="Selected work is described through the problem, implementation, and demonstrated capability—not generic project summaries." />
+          <div className="project-list">
+            {projects.map((project, index) => (
+              <article className="project-case" key={project.title}>
+                <div className="project-case__heading">
+                  <span>{index === 0 ? <Code2 size={22} /> : <Workflow size={22} />}</span>
+                  <p>{project.category}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.overview}</p>
+                  {project.link && <a href={project.link} target="_blank" rel="noreferrer"><Github size={16} /> View source <ArrowUpRight size={15} /></a>}
+                </div>
+                <div className="project-case__details">
+                  <div><h4>Problem</h4><p>{project.problem}</p></div>
+                  <div><h4>Technical contribution</h4><p>{project.contribution}</p></div>
+                  <div><h4>Capabilities</h4><ul>{project.capabilities.map((capability) => <li key={capability}><CheckCircle2 size={15} />{capability}</li>)}</ul></div>
+                  <div><h4>Stack</h4><p className="tag-list">{project.stack.map((item) => <span key={item}>{item}</span>)}</p></div>
+                </div>
               </article>
             ))}
           </div>
         </motion.section>
 
-        <motion.section id="education" className="section-shell education-section" {...reveal}>
-          <div className="education-icon"><GraduationCap size={28} /></div>
-          <div><p>Education</p><h2>Pennsylvania State University</h2><span>B.S. Computer Science and Mathematics · Expected May 2028</span></div>
-          <div className="education-badge"><strong>3.72</strong><span>GPA / 4.00</span></div>
+        <motion.section id="research" className="section research" {...reveal}>
+          <div className="section-shell research__inner">
+            <div className="research__story">
+              <SectionIntro label="Research" title="Multimodal retrieval for educational AI systems." />
+              <p>University course materials combine prose, equations, diagrams, tables, and relationships that text-only search can miss. The research team is exploring how text, visual, and graph-based retrieval can bring the right evidence into an educational RAG system.</p>
+              <p><strong>My contribution:</strong> I implemented the ColQwen2.5 visual retrieval module within a pipeline that integrates BGE-M3 and LightRAG. I am also designing evaluation methods focused on concept-level evidence completeness, retrieval accuracy, and educational relevance.</p>
+              <p className="research__note">This is ongoing research. No publication or completed experimental result is claimed.</p>
+            </div>
+            <div className="architecture" aria-label="Multimodal retrieval architecture">
+              <div className="architecture__source"><BookOpen size={22} /><strong>Course materials</strong><span>Text · diagrams · tables · relationships</span></div>
+              <div className="architecture__routes">
+                <div><Search size={19} /><strong>BGE-M3</strong><span>Text retrieval</span></div>
+                <div><Search size={19} /><strong>ColQwen2.5</strong><span>Visual retrieval · my implementation</span></div>
+                <div><Search size={19} /><strong>LightRAG</strong><span>Graph retrieval</span></div>
+              </div>
+              <div className="architecture__output"><Workflow size={22} /><strong>Hybrid evidence set</strong><span>Evaluated for completeness, accuracy, and relevance</span></div>
+            </div>
+          </div>
         </motion.section>
 
-        <section id="contact" className="contact-section">
-          <motion.div className="section-shell contact-inner" {...reveal}>
-            <p className="contact-kicker"><span /> Let&apos;s build something useful</p>
-            <h2>Interested in AI, data, or thoughtful software?</h2>
-            <p>I&apos;m always open to conversations about research, engineering, and opportunities to build systems that turn complex information into useful experiences.</p>
-            <a className="contact-email" href={socialLinks.email} target="_blank" rel="noreferrer" aria-label="Compose an email to Romeir Ranjan in Gmail">romeirranjan@gmail.com <ArrowUpRight size={24} /></a>
-            <div className="contact-actions">
-              <a href={socialLinks.github} target="_blank" rel="noreferrer"><GitFork size={18} /> GitHub</a>
-              <a href={socialLinks.linkedin} target="_blank" rel="noreferrer"><Contact size={18} /> LinkedIn</a>
-              <a href={socialLinks.email} target="_blank" rel="noreferrer" aria-label="Compose an email to Romeir Ranjan in Gmail"><Mail size={18} /> Email</a>
-              <button type="button" disabled title="Resume PDF will be added soon"><Download size={18} /> Resume <span>Coming soon</span></button>
+        <motion.section id="education" className="section section-shell" {...reveal}>
+          <SectionIntro label="Education" title="The Pennsylvania State University" />
+          <div className="education-layout">
+            <div className="education-degree">
+              <GraduationCap size={28} />
+              <div><p>College of Engineering &amp; Eberly College of Science</p><h3>Bachelor of Science in Computer Science and Mathematics</h3><span>Expected May 2028 · GPA: 3.72/4.00</span></div>
             </div>
-            <footer>
-              <span>© {new Date().getFullYear()} Romeir Ranjan</span>
-              <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#top">Back to top <ArrowDown className="rotate-180" size={14} /></a></nav>
-            </footer>
-          </motion.div>
+            <div className="coursework"><h3>Relevant coursework</h3><ul>{coursework.map((course) => <li key={course}>{course}</li>)}</ul></div>
+          </div>
+        </motion.section>
+
+        <section id="contact" className="contact">
+          <div className="section-shell contact__inner">
+            <p className="eyebrow">Contact</p>
+            <h2>Let’s discuss engineering, applied AI, or research opportunities.</h2>
+            <p>The fastest way to reach me is by email. You can also review my work and background through GitHub and LinkedIn.</p>
+            <div className="contact__actions">
+              <a className="button button--light" href={socialLinks.email}><Mail size={17} /> romeirranjan@gmail.com</a>
+              <a href={socialLinks.github} target="_blank" rel="noreferrer"><Github size={18} /> GitHub</a>
+              <a href={socialLinks.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn</a>
+            </div>
+            <footer><span>© {new Date().getFullYear()} Romeir Ranjan</span><a href="#home">Back to top ↑</a></footer>
+          </div>
         </section>
       </main>
     </div>

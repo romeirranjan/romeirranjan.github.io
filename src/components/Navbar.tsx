@@ -1,76 +1,63 @@
 import { useEffect, useState } from 'react'
+import Download from 'lucide-react/dist/esm/icons/download.mjs'
 import Menu from 'lucide-react/dist/esm/icons/menu.mjs'
 import Moon from 'lucide-react/dist/esm/icons/moon.mjs'
 import Sun from 'lucide-react/dist/esm/icons/sun.mjs'
 import X from 'lucide-react/dist/esm/icons/x.mjs'
-import { motion } from 'motion/react'
-import { navigation } from '../portfolioData'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { navigation, resume } from '../portfolioData'
 
-type NavbarProps = {
-  theme: 'light' | 'dark'
-  onToggleTheme: () => void
-}
+type NavbarProps = { theme: 'light' | 'dark'; onToggleTheme: () => void }
 
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('about')
+  const [open, setOpen] = useState(false)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setActiveSection(visible.target.id)
-      },
-      { rootMargin: '-30% 0px -55%', threshold: [0.1, 0.35, 0.6] },
-    )
-
-    navigation.forEach(({ href }) => {
-      const section = document.querySelector(href)
-      if (section) observer.observe(section)
-    })
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [menuOpen])
+    document.body.classList.toggle('menu-open', open)
+    return () => document.body.classList.remove('menu-open')
+  }, [open])
 
   return (
     <header className="site-header">
-      <a className="wordmark" href="#top" aria-label="Romeir Ranjan, home">
+      <a className="wordmark" href="#home" aria-label="Romeir Ranjan, home">
         <span className="wordmark__mark">RR</span>
         <span>Romeir Ranjan</span>
       </a>
 
       <nav className="desktop-nav" aria-label="Primary navigation">
-        {navigation.map((item) => (
-          <a className={activeSection === item.href.slice(1) ? 'active' : ''} key={item.href} href={item.href}>
-            {item.label}
-          </a>
-        ))}
+        {navigation.map((item) => <a href={item.href} key={item.label}>{item.label}</a>)}
       </nav>
 
-      <div className="header-actions">
-        <button className="icon-button" type="button" onClick={onToggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
-          {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+      <div className="nav-actions">
+        <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={`Use ${theme === 'light' ? 'dark' : 'light'} mode`}>
+          {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
         </button>
-        <button className="icon-button menu-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}>
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        {resume.available ? (
+          <a className="resume-button" href={resume.href} target="_blank" rel="noreferrer"><Download size={15} /> Resume</a>
+        ) : (
+          <button className="resume-button resume-button--unavailable" type="button" disabled title="Resume PDF not yet available"><Download size={15} /> Resume</button>
+        )}
+        <button className="menu-button" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? 'Close navigation' : 'Open navigation'}>
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {menuOpen && (
-        <motion.nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-          {navigation.map((item, index) => (
-            <motion.a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.045 }}>
-              <span>0{index + 1}</span>{item.label}
-            </motion.a>
-          ))}
-        </motion.nav>
-      )}
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobile-navigation"
+            className="mobile-nav"
+            aria-label="Mobile navigation"
+            initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+          >
+            {navigation.map((item) => <a href={item.href} key={item.label} onClick={() => setOpen(false)}>{item.label}</a>)}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   )
 }
